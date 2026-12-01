@@ -17,8 +17,25 @@ jobs:
       - name: Unpack project
         run: unzip -q voiddragon-source.zip -d src_build
       - name: Build
+        id: build
         working-directory: src_build/voiddragon
-        run: gradle build --no-daemon
+        run: |
+          set +e
+          gradle build --no-daemon --stacktrace > gradle.log 2>&1
+          code=$?
+          echo "gradle exit code: $code"
+          tail -n 40 gradle.log
+          exit $code
+      - name: Dump error log to summary
+        if: failure()
+        working-directory: src_build/voiddragon
+        run: |
+          {
+            echo '## gradle build log (tail 250)'
+            echo '```'
+            tail -n 250 gradle.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: voiddragon-mod
