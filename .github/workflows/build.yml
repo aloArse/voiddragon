@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -21,12 +21,13 @@ jobs:
         working-directory: src_build/voiddragon
         run: |
           set +e
+          java -version
           gradle build --no-daemon --stacktrace > gradle.log 2>&1
           code=$?
           echo "gradle exit code: $code"
           tail -n 40 gradle.log
           exit $code
-      - name: Dump error log as annotations
+      - name: Dump gradle errors as annotations
         if: failure()
         working-directory: src_build/voiddragon
         run: |
@@ -34,7 +35,6 @@ jobs:
             clean=$(printf '%s' "$line" | sed 's/%/%25/g')
             echo "::error title=gradle::$clean"
           done
-          echo "::notice title=gradle::full log tail: $(tail -n 1 gradle.log)"
       - uses: actions/upload-artifact@v4
         with:
           name: voiddragon-mod
