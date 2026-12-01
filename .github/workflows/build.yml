@@ -31,7 +31,7 @@ jobs:
         if: failure()
         working-directory: src_build/voiddragon
         run: |
-          tail -n 400 gradle.log | grep -aiE 'error|exception|failed|could not|what went wrong|caused by|not found|invalid|unsupported|expected|>:' | tail -n 45 | while IFS= read -r line; do
+          tail -n 400 gradle.log | grep -aiE 'error|exception|failed|could not|what went wrong|caused by|not found|invalid|unsupported|expected|>:|symbol:|location:|reason:' | tail -n 45 | while IFS= read -r line; do
             clean=$(printf '%s' "$line" | sed 's/%/%25/g')
             echo "::error title=gradle::$clean"
           done
