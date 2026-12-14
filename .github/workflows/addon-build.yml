@@ -34,7 +34,10 @@ jobs:
 
       - name: Show output
         if: always()
-        run: ls -la build/libs || true
+        run: |
+          echo "== build/libs =="; ls -la build/libs || true
+          echo "== build/ top level =="; ls -la build || true
+          echo "== any jars under narutoaddon =="; find . -name '*.jar' -not -path './.gradle/*' | head -20
 
       # Diagnostics are uploaded as an artifact because job logs are not
       # readable from every environment.
