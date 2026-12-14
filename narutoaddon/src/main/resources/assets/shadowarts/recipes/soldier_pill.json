@@ -1,0 +1,19 @@
+{
+  "group": "shadowarts",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "shadowarts:chakra_pill"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "result": {
+    "item": "shadowarts:soldier_pill",
+    "count": 1
+  }
+}

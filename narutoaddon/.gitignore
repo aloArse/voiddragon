@@ -1,0 +1,13 @@
+# Dev-time workspace. The NarutoMod jar is NOT redistributed:
+# download AHZNB's NarutoMod 1.12.2 (0.3.x) and place it here to compile/run.
+libs/*.jar
+libs/!README.txt
+
+# Minecraft / Forge dev environment
+run/
+.gradle/
+build/
+eclipse/
+out/
+*.iml
+.idea/

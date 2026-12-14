@@ -1,0 +1,82 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+
+version = '1.0.0'
+group = 'com.shadowarts'
+archivesBaseName = 'Shadow Arts'
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            // Drop NarutoMod-1.12.2-0.3.1.beta.jar into ./libs to run this.
+            property 'forge.logging.console.level', 'debug'
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+        }
+    }
+}
+
+sourceSets {
+    // Clean-room NarutoMod API stubs. Compiled alongside the addon, but the
+    // resulting .class files are stripped from the jar (see below): at runtime
+    // the real NarutoMod jar provides these classes. This keeps the build
+    // self-contained without redistributing AHZNB's mod.
+    stubs
+    main {
+        compileClasspath += sourceSets.stubs.output
+        runtimeClasspath += sourceSets.stubs.output
+    }
+}
+
+repositories {
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+
+    // Optional local compile against the real mod, for development:
+    //   mkdir -p libs && cp NarutoMod-1.12.2-0.3.1.beta.jar libs/
+    // The stubs above make this unnecessary for CI builds.
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title"     : "Shadow Arts",
+            "Specification-Vendor"    : "aloArse",
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : "Shadow Arts",
+            "Implementation-Version"  : "${version}",
+            "Implementation-Vendor"   : "aloArse"
+        ])
+    }
+    // Never ship the API stubs: NarutoMod owns those classes at runtime.
+    excludes += ['net/narutomod/**']
+}
+
+jar.finalizedBy('reobfJar')
+
+// FG3 does not load exploded directories as mods; merge the source sets into one dir.
+sourceSets.each {
+    def dir = layout.buildDirectory.file("sourcesSets/${it.name}").get().asFile
+    it.output.resourcesDir = dir
+    it.java.outputDir = dir
+}

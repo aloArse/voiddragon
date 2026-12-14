@@ -1,0 +1,21 @@
+{
+  "group": "shadowarts",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SNS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "N": {
+      "item": "minecraft:nether_wart"
+    }
+  },
+  "result": {
+    "item": "shadowarts:chakra_pill",
+    "count": 3
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "group": "shadowarts",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "012",
+    "345",
+    "678"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:paper"
+    },
+    "1": {
+      "item": "minecraft:paper"
+    },
+    "2": {
+      "item": "minecraft:paper"
+    },
+    "3": {
+      "item": "minecraft:ink_sac"
+    },
+    "4": {
+      "item": "minecraft:experience_bottle"
+    },
+    "5": {
+      "item": "minecraft:ink_sac"
+    },
+    "6": {
+      "item": "minecraft:paper"
+    },
+    "7": {
+      "item": "minecraft:ender_pearl"
+    },
+    "8": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "shadowarts:kage_scroll",
+    "count": 1
+  }
+}

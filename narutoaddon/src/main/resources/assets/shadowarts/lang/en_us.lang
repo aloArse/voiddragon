@@ -1,0 +1,25 @@
+item.shadowarts.kage_scroll.name=Kage Scroll
+item.shadowarts.chakra_pill.name=Chakra Pill
+item.shadowarts.large_chakra_pill.name=Large Chakra Pill
+item.shadowarts.soldier_pill.name=Soldier Pill
+item.shadowarts.ichiraku_ramen.name=Ichiraku Ramen
+
+entity.shadow_field.name=Shadow Field
+
+creativeTab.shadowarts=Shadow Arts
+
+tooltip.shadowarts.kage_scroll.line1=Technique: Shadow Field
+tooltip.shadowarts.kage_scroll.line2=Hold right-click to charge, release to cast.
+tooltip.shadowarts.kage_scroll.cost=Chakra cost: %s
+
+tooltip.shadowarts.chakra_pill.line=Restores %s chakra
+tooltip.shadowarts.chakra_pill.note=Instantly refills chakra when eaten.
+tooltip.shadowarts.soldier_pill.line=Haste + Resistance, then nausea
+tooltip.shadowarts.ramen.line1=A warm bowl of Ichiraku ramen.
+tooltip.shadowarts.ramen.line2=Restores chakra over time.
+
+chat.shadowarts.scroll.bound=The scroll binds to you. Shadow Field learned.
+chat.shadowarts.scroll.not_ninja=You need to awaken your chakra first (earn ninja XP).
+chat.shadowarts.pill.already_full=Your chakra is already full.
+
+death.attack.ninjutsu=%1$s was struck down by a ninjutsu
