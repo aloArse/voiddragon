@@ -34,10 +34,20 @@ jobs:
 
       - name: Show output
         if: always()
+        shell: bash
         run: |
-          echo "== build/libs =="; ls -la build/libs || true
-          echo "== build/ top level =="; ls -la build || true
-          echo "== any jars under narutoaddon =="; find . -name '*.jar' -not -path './.gradle/*' | head -20
+          {
+            echo "== build/libs =="
+            ls -la build/libs 2>&1 || true
+            echo "== build/ =="
+            ls -la build 2>&1 || true
+            echo "== jars =="
+            find . -name '*.jar' -not -path './.gradle/*' 2>/dev/null | head -20
+            echo "== tail of build.log =="
+            tail -25 build.log 2>&1 || true
+          } > listing.txt
+          # Annotations are readable through the API even when job logs are not.
+          echo "::warning title=build-tree::$(tr '\n' '|' < listing.txt | cut -c1-900)"
 
       # Diagnostics are uploaded as an artifact because job logs are not
       # readable from every environment.
@@ -46,7 +56,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: narutoaddon/build.log
+          path: |
+            narutoaddon/build.log
+            narutoaddon/listing.txt
           if-no-files-found: warn
 
       - name: Upload jar
@@ -54,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shadow-arts-addon
-          path: narutoaddon/build/libs/*.jar
+          path: narutoaddon/build/libs/
           if-no-files-found: error
 
       # Job logs live behind a CDN that some networks cannot reach, so surface
