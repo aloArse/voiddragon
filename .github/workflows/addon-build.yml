@@ -28,15 +28,47 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build --no-daemon --stacktrace
+        id: build
+        continue-on-error: true
+        run: ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
 
       - name: Show output
         if: always()
-        run: ls -la build/libs
+        run: ls -la build/libs || true
+
+      # Diagnostics are uploaded as an artifact because job logs are not
+      # readable from every environment.
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: narutoaddon/build.log
+          if-no-files-found: warn
 
       - name: Upload jar
+        if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: shadow-arts-addon
           path: narutoaddon/build/libs/*.jar
           if-no-files-found: error
+
+      # Job logs live behind a CDN that some networks cannot reach, so surface
+      # the actual compilation errors as check-run annotations, which the API
+      # always exposes.
+      - name: Annotate build errors
+        if: always()
+        shell: bash
+        run: |
+          if [ ! -f build.log ]; then exit 0; fi
+          n=0
+          grep -E "error:|FAILURE:|Could not resolve|Execution failed|What went wrong" -A3 build.log \
+            | sed 's/\r//' \
+            | while IFS= read -r line; do
+                echo "::error title=gradle::${line:0:900}"
+              done || true
+
+      - name: Fail if the build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1
